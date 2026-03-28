@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced MCQ Exam - Vital Signs</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #008080; --secondary: #004d4d; --accent: #ff9800; --bg: #f0f4f8; --text: #2d3436; --white: #ffffff; --success: #2ecc71; --error: #e74c3c; --gray: #7f8fa6; }
+        body { font-family: 'Poppins', sans-serif; background-color: var(--bg); color: var(--text); margin: 0; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+        .container { background: var(--white); width: 95%; max-width: 800px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); padding: 25px; text-align: center; position: relative; margin: 20px 0; }
+        
+        header h1 { color: var(--primary); margin: 0; font-size: 1.4rem; letter-spacing: 0.5px; }
+        .btn { background: linear-gradient(45deg, var(--primary), var(--secondary)); color: white; border: none; padding: 12px 30px; font-size: 1rem; border-radius: 50px; cursor: pointer; font-family: 'Poppins', sans-serif; margin-top: 15px; transition: transform 0.2s; box-shadow: 0 4px 15px rgba(0,128,128,0.3); font-weight: 600; width: 100%; max-width: 250px; }
+        .btn:hover { transform: scale(1.02); }
+        .btn-gray { background: var(--gray); box-shadow: 0 4px 15px rgba(127,143,166,0.3); }
+        .btn-gray:hover { background: #718093; }
+        .btn-warning { background: linear-gradient(45deg, #e67e22, #d35400); box-shadow: 0 4px 15px rgba(230,126,34,0.3); font-family: 'Cairo', sans-serif; font-size: 1.1rem; max-width: 100%;}
+        
+        .nav-buttons { display: flex; gap: 15px; justify-content: space-between; margin-top: 20px; }
+        .nav-buttons .btn { margin-top: 0; max-width: 48%; }
+        
+        .question-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 15px; border-bottom: 2px solid #eee; padding-bottom: 10px; gap: 15px;}
+        .question-box { font-size: 1.1rem; font-weight: 600; text-align: left; color: var(--secondary); line-height: 1.5; margin: 0; flex-grow: 1; }
+        
+        .badge { display: inline-block; padding: 5px 12px; border-radius: 50px; font-size: 0.8rem; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px; color: white; white-space: nowrap;}
+        .badge-easy { background-color: #2ecc71; }
+        .badge-medium { background-color: #f1c40f; color: #333; }
+        .badge-hard { background-color: #e74c3c; }
+        
+        .difficulty-selector { width: 100%; max-width: 250px; padding: 10px; margin: 15px auto; border-radius: 8px; border: 2px solid var(--primary); font-family: 'Poppins', sans-serif; font-weight: 600; color: var(--secondary); outline: none; cursor: pointer; background: #f8f9fa; }
+        
+        .options { display: flex; flex-direction: column; gap: 10px; }
+        .option-btn { background: var(--white); border: 2px solid #e0e0e0; padding: 15px; border-radius: 12px; cursor: pointer; text-align: left; transition: 0.3s; font-weight: 500; color: #555; position: relative; font-family: 'Poppins', sans-serif;}
+        .option-btn:hover:not(.disabled) { background: #f9f9f9; border-color: var(--primary); }
+        .option-btn.correct { background: #d4edda; border-color: var(--success); color: #155724; }
+        .option-btn.wrong { background: #f8d7da; border-color: var(--error); color: #721c24; }
+        .option-btn.disabled { pointer-events: none; opacity: 0.9; }
+        
+        .explanation-box { display: none; background: #e8f4f8; border-right: 5px solid var(--primary); padding: 15px; margin-top: 20px; text-align: right; direction: rtl; border-radius: 8px; font-family: 'Cairo', sans-serif; font-size: 1rem; line-height: 1.6; }
+        
+        .screen { display: none; animation: fadeIn 0.4s ease; }
+        .screen.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .progress-bar { width: 100%; height: 8px; background: #eee; margin: 20px 0; border-radius: 10px; overflow: hidden; }
+        .progress-fill { height: 100%; background: var(--accent); width: 0%; transition: width 0.3s ease; }
+        
+        .contact-card { background: #f8f9fa; border: 1px dashed var(--primary); padding: 20px; border-radius: 12px; margin: 20px 0; }
+        .social-btns { display: flex; gap: 10px; justify-content: center; margin-top: 15px; }
+        .social-link { text-decoration: none; padding: 10px 20px; border-radius: 50px; font-size: 0.9rem; color: white; }
+        .telegram { background: #0088cc; }
+        .whatsapp { background: #25d366; }
+
+        #retry-container { background: #fff3e0; border: 1px solid #ffe0b2; padding: 15px; border-radius: 12px; margin-top: 15px; }
+        #retry-container p { font-family: 'Cairo', sans-serif; color: #d35400; margin: 0 0 10px 0; font-weight: 700; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div id="start-screen" class="screen active">
+        <header>
+            <h1>ElBadawi Med Academy 🩺</h1>
+            <p>Dr. El-Sayed El-Badawy</p>
+        </header>
+        <div style="margin: 25px 0;"><img src="https://cdn-icons-png.flaticon.com/512/3063/3063205.png" width="90" alt="Medical Icon"></div>
+        <h3 id="quiz-title-display" style="color:var(--accent);">Vital Signs: Blood Pressure & SpO2</h3>
+        <p>30 MCQs | Clinical Cases Included</p>
+        
+        <select id="difficulty-filter" class="difficulty-selector">
+            <option value="all">🌐 All Questions (Mix)</option>
+            <option value="easy">🟢 Easy Only</option>
+            <option value="medium">🟡 Medium Only</option>
+            <option value="hard">🔴 Hard (Clinical Scenarios)</option>
+        </select>
+
+        <button class="btn" onclick="startQuiz()">Start Challenge</button>
+    </div>
+
+    <div id="quiz-screen" class="screen">
+        <div class="progress-bar"><div id="progress" class="progress-fill"></div></div>
+        <div id="timer" style="color:var(--error); font-weight:bold; margin-bottom:10px;"></div>
+        
+        <div class="question-header">
+            <div class="question-box" id="question-text"></div>
+            <span id="difficulty-badge" class="badge"></span>
+        </div>
+        
+        <div class="options" id="options-container"></div>
+        
+        <div id="explanation" class="explanation-box">
+            <strong>💡 دكتور السيد بيوضحلك:</strong><br>
+            <span id="explanation-text"></span>
+        </div>
+        
+        <div class="nav-buttons">
+            <button id="prev-btn" class="btn btn-gray" style="display:none;" onclick="prevQuestion()">⬅️ Previous</button>
+            <button id="next-btn" class="btn" style="display:none;" onclick="nextQuestion()">Next Question ➡️</button>
+        </div>
+    </div>
+
+    <div id="result-screen" class="screen">
+        <h2>Exam Complete!</h2>
+        <div style="font-size:3rem; font-weight:bold; color:var(--primary);" id="final-score">0%</div>
+        <div style="background:var(--accent); color:white; padding:5px 20px; border-radius:20px; font-weight:700; margin-bottom:20px; display:inline-block;" id="rank-text">Student</div>
+        
+        <div id="retry-container" style="display: none;">
+            <p>عندك بعض الأخطاء محتاج تراجعها وتتعلم منها يا دكتور!</p>
+            <button id="retry-btn" class="btn btn-warning" onclick="retryMistakes()">أعد محاولة الأسئلة الخاطئة 🔄</button>
+        </div>
+
+        <div class="contact-card">
+            <strong>👨‍⚕️ Send Score to Dr. El-Sayed:</strong>
+            <p style="margin:5px 0 10px 0;">Please forward your result for evaluation.</p>
+            <div style="font-weight:600;">📱 01065615878 | 💬 @ElBadawi010</div>
+            <div class="social-btns">
+                <a href="#" id="tg-share" target="_blank" class="social-link telegram">Telegram</a>
+                <a href="#" id="wa-share" target="_blank" class="social-link whatsapp">WhatsApp</a>
+            </div>
+        </div>
+        <button class="btn" onclick="location.reload()">Return to Main Menu 🔄</button>
+    </div>
+    <footer style="margin-top:25px; font-size:0.8rem; color:#aaa;">Prepared by: Dr. El-Sayed El-Badawy</footer>
+</div>
+
+<audio id="sound-correct" src="https://actions.google.com/sounds/v1/cartoon/magic_chime.ogg"></audio>
+<audio id="sound-wrong" src="https://actions.google.com/sounds/v1/alarms/beep_short.ogg"></audio>
+
+<script>
+    const quizTitle = "Vital Signs: Blood Pressure & SpO2"; 
+
+    const mcqQuestions = [
+        { 
+            question: "What is the normal range for arterial blood oxygen saturation (SpO2) in humans?", 
+            options: ["85-90 percent", "90-95 percent", "95-100 percent", "Below 90 percent"], 
+            correct: 2, 
+            explanation: `ركز معايا يا دكتور، مستوى الأكسجين الطبيعي في الدم الشرياني (Normal arterial blood oxygen saturation) لازم يكون دايماً من 95 لـ 100 في المية[cite: 26, 27]. لو النسبة دي نزلت لأي سبب، بيبدأ المريض يعاني من نقص الأكسجين. لازم تحفظ النسبة دي كويس جداً لأنك هتقابلها كل يوم في المستشفى.`,
+            difficulty: "easy"
+        },
+        { 
+            question: "A 65-year-old patient with a history of heavy smoking presents to the ER. Pulse oximetry shows an SpO2 of 88%. What is the exact medical term for this condition?", 
+            options: ["Hypotension", "Hypoxemia", "Hypertension", "Bradycardia"], 
+            correct: 1, 
+            explanation: `برافو عليك لو اخترت Hypoxemia! المريض هنا نسبة الأكسجين بتاعته (SpO2) 88%، وإحنا متفقين إن لو النسبة نزلت تحت 90 في المية (Below 90 percent)، الحالة دي بنسميها طبياً نقص الأكسجين في الدم أو Hypoxemia[cite: 27, 28]. دي حالة طوارئ ولازم نتدخل بسرعة.`,
+            difficulty: "hard"
+        },
+        { 
+            question: "Which of the following represents the correct mathematical formula for calculating oxygen saturation?", 
+            options: ["Hb / (HbO2 + Hb)", "HbO2 / (HbO2 + Hb)", "(HbO2 + Hb) / HbO2", "HbO2 / Hb"], 
+            correct: 1, 
+            explanation: `عشان نفهم الجهاز بيحسب الأكسجين إزاي، لازم نعرف إن نسبة تشبع الأكسجين (Oxygen saturation) هي عبارة عن الهيموجلوبين المشبع بالأكسجين (HbO2) مقسوم على إجمالي الهيموجلوبين في الدم يعني (HbO2 + Hb)[cite: 23, 24]. المعادلة دي هي الأساس العلمي لعمل جهاز قياس الأكسجين.`,
+            difficulty: "medium"
+        },
+        { 
+            question: "Which of the following specific terms refers to the oxygen saturation measured using a fingertip pulse oximeter?", 
+            options: ["Venous oxygen saturation (SvO2)", "Tissue oxygen saturation (StO2)", "Peripheral oxygen saturation (SpO2)", "Arterial oxygen partial pressure (PaO2)"], 
+            correct: 2, 
+            explanation: `احنا عندنا كذا نوع من قياس الأكسجين. لما بنستخدم جهاز النبض اللي بيتحط في الصباع (Fingertip oximeter)، ده بيقيس التشبع في الأطراف، وعشان كدة بنسميه Peripheral oxygen saturation وبنختصره بـ SpO2[cite: 18]. الـ SvO2 ده للدم الوريدي، والـ StO2 ده للأنسجة.`,
+            difficulty: "medium"
+        },
+        { 
+            question: "A 40-year-old female is admitted to the medical ward. Which of the following conditions is LEAST likely to be the primary cause of a low SpO2 reading?", 
+            options: ["Asthma", "Pulmonary embolism", "Bone fracture", "COPD"], 
+            correct: 2, 
+            explanation: `منطقياً يا دكاترة، الأمراض اللي بتأثر على نسبة الأكسجين (Conditions that Affect Oxygen Saturation) بتكون متعلقة بالجهاز التنفسي أو القلب أو الدم زي الـ COPD، الربو (Asthma)، أمراض القلب، الأنيميا، الجلطة الرئوية (Pulmonary embolism)، وعيوب القلب الخلقية[cite: 29, 30, 31, 32, 33, 34, 36, 37]. كسر العظام مش بيأثر بشكل مباشر على الأكسجين.`,
+            difficulty: "hard"
+        },
+        { 
+            question: "Blood pressure (BP) is best defined as:", 
+            options: ["The volume of blood pumped by the heart per minute.", "The pressure or tension exerted on the arterial walls as blood pulsates through them.", "The resistance of the venous system to blood flow.", "The oxygen tension within the arterial blood."], 
+            correct: 1, 
+            explanation: `التعريف الدقيق لضغط الدم (Blood pressure) هو الضغط أو الشد (pressure or tension) اللي بيقع على جدران الشرايين (arterial walls) نتيجة نبض الدم واندفاعه جواها (as blood pulsates through them)[cite: 55]. أي تعريف تاني يعتبر غير دقيق علمياً.`,
+            difficulty: "easy"
+        },
+        { 
+            question: "During the cardiac cycle, the maximal pressure that occurs during ventricular contraction is specifically known as:", 
+            options: ["Systolic pressure", "Diastolic pressure", "Pulse pressure", "Venous pressure"], 
+            correct: 0, 
+            explanation: `القلب لما بينقبض (ventricular contraction أو systole)، بيضخ الدم بقوة شديدة جداً، وأعلى ضغط بيوصله الدم في الشرايين في اللحظة دي بنسميه الضغط الانقباضي أو Systolic BP[cite: 60]. ده الرقم الكبير اللي بيكون فوق وإحنا بنقيس الضغط.`,
+            difficulty: "medium"
+        },
+        { 
+            question: "The lowest value of blood pressure, which occurs immediately before the next cardiac cycle during ventricular filling, is called:", 
+            options: ["Systolic pressure", "Mean arterial pressure", "Diastolic pressure", "Capillary pressure"], 
+            correct: 2, 
+            explanation: `القلب لما بيرتاح عشان يملى دم تاني (ventricular filling أو diastole)، الضغط في الشرايين بينزل لأقل مستوى ليه قبل النبضة اللي بعدها مباشرة. أقل رقم ده بنسميه الضغط الانبساطي أو Diastolic BP[cite: 63, 64]. ده الرقم الصغير اللي بنكتبه تحت.`,
+            difficulty: "medium"
+        },
+        { 
+            question: "According to standard medical guidelines, what is considered a 'Normal' blood pressure reading?", 
+            options: ["Exactly 120/80 mmHg", "Less than 120/80 mmHg", "130/85 mmHg", "Less than 140/90 mmHg"], 
+            correct: 1, 
+            explanation: `القاعدة الطبية الأساسية بتقول إن ضغط الدم الطبيعي (Normal Blood Pressure) لازم يكون أقل من 120/80 ملليمتر زئبق (less than 120/80 mmHg)[cite: 65]. لو وصل لـ 120 أو 80 بالظبط أو زاد، بنبدأ نصنفه في درجات تانية زي ما هنشوف بعدين.`,
+            difficulty: "easy"
+        },
+        { 
+            question: "A 35-year-old male arrives at the clinic extremely stressed after a traffic accident. He is obese, smokes actively, and has a genetic history of hypertension. Which of the following is NOT a factor affecting blood pressure?", 
+            options: ["Stress and Smoking", "Obesity and Genetics", "Age and Race", "Skin color and hair type"], 
+            correct: 3, 
+            explanation: `العوامل اللي بتأثر على ضغط الدم (FACTORS) كتيرة جداً، منها: السن (AGE)، الرياضة (EXERCISE)، الأكل (FOOD)، السمنة (OBESE)، التوتر (STRESS)، العرق (RACE)، الوراثة (GENETIC)، التدخين (SMOKING)، الكحول (ALCOHOL)، والأمراض (DISEASE)[cite: 66, 67, 68, 74, 75, 76, 78, 79, 81, 87, 88]. لون البشرة ونوع الشعر ملهمش أي علاقة علمية بضغط الدم.`,
+            difficulty: "hard"
+        },
+        { 
+            question: "A traditional Sphygmomanometer used to measure blood pressure is primarily characterized by having:", 
+            options: ["A calibrated dial with a needle", "A digital display", "A calibrated glass tube containing mercury", "A laser sensor for pulse detection"], 
+            correct: 2, 
+            explanation: `جهاز الضغط الزئبقي التقليدي (Sphygmomanometer) بيتميز إن فيه أنبوبة زجاجية مدرجة (calibrated glass tube) وجواها زئبق (containing mercury) بيتحرك مع الضغط[cite: 90, 91, 92, 93, 94]. ده بيعتبر من أدق الأجهزة رغم إن استخدامه بيقل حالياً بسبب خطورة الزئبق.`,
+            difficulty: "medium"
+        },
+        { 
+            question: "You are using an Aneroid device to measure a patient's blood pressure. Which of the following features describes this tool?", 
+            options: ["It contains a glass tube with mercury.", "It has a calibrated dial with a needle pointing to numbers.", "It automatically displays the pulse rate on a screen.", "It measures venous pressure exclusively."], 
+            correct: 1, 
+            explanation: `جهاز الضغط الهوائي أو المؤشر (ANEROID) مفيش فيه زئبق خالص. الجهاز ده بيكون عبارة عن قرص مدرج (calibrated dial) وفيه إبرة (needle) بتشاور على الأرقام (points to numbers) الموجودة على واجهة القرص (face of the dial)[cite: 95, 96, 97, 98, 99, 100, 101].`,
+            difficulty: "medium"
+        },
+        { 
+            question: "When placing a blood pressure cuff on the patient's wrist, which artery are you preparing to auscultate or measure from?", 
+            options: ["Brachial artery", "Popliteal artery", "Radial artery", "Dorsalis pedis artery"], 
+            correct: 2, 
+            explanation: `لو اضطرينا نحط الكف (cuff) فوق منطقة الرسغ (above wrist) أو المعصم، الشريان اللي هنسمعه أو هنحس النبض بتاعه في المكان ده هو الشريان الكعبري أو الـ Radial artery[cite: 116, 118]. ولازم طبعاً نخلي الطرف في مستوى القلب.`,
+            difficulty: "easy"
+        },
+        { 
+            question: "A patient has bilateral upper extremity trauma. You decide to measure blood pressure on the lower limb by placing the cuff above the knee. Which artery will you auscultate?", 
+            options: ["Posterior tibial artery", "Dorsalis pedis artery", "Popliteal artery", "Femoral artery"], 
+            correct: 2, 
+            explanation: `في الحالات اللي منقدرش نقيس فيها الضغط من الدراع، بنلجأ للرجل. لو حطينا الكف فوق الركبة (Place cuff above the knee)، الشريان اللي هنسمعه بالسماعة ورا الركبة هو الشريان المأبضي أو الـ Popliteal artery[cite: 123, 124].`,
+            difficulty: "medium"
+        },
+        { 
+            question: "According to pre-procedure guidelines for blood pressure measurement, how long should the patient rest before the measurement is taken?", 
+            options: ["No rest is required", "Rest for one minute", "Rest for five minutes", "Rest for thirty minutes"], 
+            correct: 2, 
+            explanation: `قواعد القياس السليمة (PRE PROCEDURE) بتشترط إن المريض لازم يرتاح تماماً لمدة 5 دقايق (Rest the patient for five minutes) قبل ما نقيسله الضغط[cite: 130, 131]. ده عشان نضمن إن الدورة الدموية استقرت وندي قراءة دقيقة مش متأثرة بالمجهود.`,
+            difficulty: "easy"
+        },
+        { 
+            question: "When applying the blood pressure cuff to the upper arm, how far above the antecubital area should it be wrapped?", 
+            options: ["Exactly on the antecubital fossa", "2.5 cm (or 2-3 cm) above the antecubital area", "5 to 6 cm above the antecubital area", "Below the elbow joint"], 
+            correct: 1, 
+            explanation: `واحنا بنلف الكف على الدراع، لازم نسيب مسافة مظبوطة عشان نعرف نحط السماعة. المسافة دي بتكون 2.5 سم (Wrap the cuff 2.5 cm) أو تقريباً من 2 لـ 3 سم فوق منطقة طية الكوع (antecubital area)[cite: 141, 142, 144].`,
+            difficulty: "medium"
+        },
+        { 
+            question: "To ensure an accurate reading when using a mercury sphygmomanometer, where should the meniscus of the mercury be positioned relative to the observer?", 
+            options: ["At the level of the patient's heart", "Above eye level to see it clearly dropping", "At the observer's eye level", "Below eye level to avoid glare"], 
+            correct: 2, 
+            explanation: `عشان القراءة تطلع دقيقة ومفيش فيها خطأ زاوية الرؤية (parallax error)، لازم تتأكد إن جهاز الضغط محطوط بشكل مستقيم، وإن سطح الزئبق (Meniscus) يكون بالظبط في مستوى نظرك (at eye level) وإنت بتقرأ الرقم[cite: 149, 150].`,
+            difficulty: "easy"
+        },
+        { 
+            question: "A nurse uses a 'small' size cuff on a heavily muscular bodybuilder. What variance in the blood pressure reading is expected due to using a cuff that is too small?", 
+            options: ["Falsely low by 10-40 mmHg", "Falsely high by 10-40 mmHg", "Falsely high by 5-8 mmHg", "No variance; cuff size does not matter"], 
+            correct: 1, 
+            explanation: `من أكبر الأخطاء في قياس الضغط إنك تستخدم كف صغير (Cuff is too small) على دراع كبير. ده بيخليك تضطر تنفخ هواء أكتر عشان تقفل الشريان، وبالتالي القراءة هتطلع عالية كدب (Variance) بمقدار من 10 لـ 40 ملليمتر زئبق (10-40 mmHg)[cite: 162, 163, 164].`,
+            difficulty: "hard"
+        },
+        { 
+            question: "During an emergency, a patient's blood pressure is measured while they are sitting on a stool with their back unsupported and feet dangling. What effect will this have on the reading?", 
+            options: ["BP will decrease significantly", "BP will increase by 5-15 mmHg", "BP will increase by 10-40 mmHg", "Diastolic pressure only will decrease"], 
+            correct: 1, 
+            explanation: `من شروط القياس السليم إن ظهر المريض ورجليه يكونوا مسنودين. لو الظهر والقدمين مش مسنودين (Back/feet unsupported)، المريض بيبذل مجهود عضلي لا إرادي عشان يحافظ على توازنه، وده بيرفع الضغط بمقدار من 5 لـ 15 ملليمتر زئبق (5-15 mmHg)[cite: 167, 168].`,
+            difficulty: "hard"
+        },
+        { 
+            question: "If the patient's arm is positioned ABOVE the level of their heart during blood pressure measurement, how will this positional error affect the reading?", 
+            options: ["It will falsely increase the reading by 1.8 mmHg per inch.", "It will falsely decrease the reading by 1.8 mmHg per inch.", "It will falsely increase the reading by 10-30 mmHg.", "It has no effect on the reading."], 
+            correct: 1, 
+            explanation: `الجاذبية الأرضية ليها دور. لو رفعت دراع المريض فوق مستوى القلب (Arm above heart level)، الدم هيواجه صعوبة في الوصول للشريان ده، وبالتالي جهاز الضغط هيقرا رقم أقل من الحقيقي. نسبة الخطأ هنا بتكون نقصان بمقدار 1.8 ملليمتر زئبق لكل بوصة ارتفاع (1.8/inch)[cite: 183, 185].`,
+            difficulty: "medium"
+        },
+        { 
+            question: "A patient is anxious and continuously talking while the doctor is trying to measure their blood pressure. According to variance factors, how might this affect the reading?", 
+            options: ["Variance of 5-8 mmHg increase", "Variance of 10-15 mmHg increase", "Variance of 10-40 mmHg decrease", "Variance of 10-30 mmHg increase"], 
+            correct: 1, 
+            explanation: `ممنوع المريض يتكلم وإنت بتقيسله الضغط. كلام المريض (Patient talking) بيعمل مجهود وتوتر بسيط بيرفع ضغط الدم بمقدار يتراوح من 10 لـ 15 ملليمتر زئبق (10-15 mmHg) زيادة عن رقمه الحقيقي[cite: 173, 175].`,
+            difficulty: "hard"
+        },
+        { 
+            question: "To estimate the PRELIMINARY systolic pressure, the practitioner should palpate the radial pulse and pump the cuff until:", 
+            options: ["The Korotkoff sounds are heard", "The radial pulse becomes stronger", "The radial pulse is no longer felt", "The cuff pressure reaches exactly 200 mmHg"], 
+            correct: 2, 
+            explanation: `عشان نعرف هننفخ الكف لحد كام، بنعمل خطوة مبدئية: بنحس نبض الشريان الكعبري (Palpate radial pulse) ونبدأ ننفخ الكف لحد ما النبض يختفي تماماً تحت إيدينا (until no pulse is felt). الرقم اللي اختفى عنده النبض هو ده الـ PRELIMINARY systolic pressure[cite: 186].`,
+            difficulty: "medium"
+        },
+        { 
+            question: "After determining the preliminary systolic pressure, what is the target pressure to pump the cuff to when performing the actual auscultatory measurement?", 
+            options: ["Exactly 120 mmHg", "20-30 mmHg above the preliminary systolic reading", "50-60 mmHg above the preliminary systolic reading", "Until the manometer reaches its maximum limit"], 
+            correct: 1, 
+            explanation: `بعد ما حددنا الضغط الانقباضي المبدئي (preliminary systolic) وفضينا الكف تماماً، بنحط السماعة ونرجع ننفخ تاني لحد ما نوصل لرقم أعلى من الرقم المبدئي ده بـ 20 لـ 30 ملليمتر زئبق (Pump cuff 20-30mmHg above previous preliminary systolic readings)[cite: 205]. ده بيضمن إن الشريان اتقفل تماماً وهنسمع الأصوات بوضوح من أولها.`,
+            difficulty: "medium"
+        },
+        { 
+            question: "During blood pressure auscultation, the very first sound heard, characterized as a 'faint tapping', marks the systolic pressure. This is known as:", 
+            options: ["Phase I Korotkoff sound", "Phase II Korotkoff sound", "Phase III Korotkoff sound", "Phase V Korotkoff sound"], 
+            correct: 0, 
+            explanation: `أصوات كوروتكوف (KOROTOKOFF SOUNDS) متقسمة لـ 5 مراحل. المرحلة الأولى (Phase I) هي أول صوت بنسمعه وبيكون عبارة عن خبط خفيف (Faint tapping)، واللحظة دي بتسجل ظهور الضغط الانقباضي (systole)[cite: 231].`,
+            difficulty: "easy"
+        },
+        { 
+            question: "While auscultating, you hear a loud knocking (Phase III) that suddenly changes to a 'muffled' sound. Which Korotkoff phase does this muffled sound represent?", 
+            options: ["Phase I", "Phase II", "Phase IV", "Phase V"], 
+            correct: 2, 
+            explanation: `الأصوات بتبدأ عالية وبعدين تتغير. لما الصوت يتحول من خبط عالي (Loud knocking) لصوت مكتوم (Muffled)، دي بتكون المرحلة الرابعة (Phase IV) من أصوات كوروتكوف، وهي المرحلة اللي بتسبق اختفاء الصوت تماماً[cite: 231].`,
+            difficulty: "hard"
+        },
+        { 
+            question: "According to blood pressure classifications, a consistent reading of 135/85 mmHg is categorized as:", 
+            options: ["NORMAL", "High-NORMAL", "HIGH Grade ONE", "HIGH Grade TWO"], 
+            correct: 1, 
+            explanation: `الجدول بتاعنا بيقسم الضغط لدرجات. الرقم 135/85 بيقع في الفئة اللي الضغط الانقباضي فيها من 130 لـ 139، والانبساطي من 80 لـ 89. الفئة دي بنسميها High-NORMAL (طبيعي مرتفع) ومحتاجة متابعة[cite: 303, 304, 305].`,
+            difficulty: "medium"
+        },
+        { 
+            question: "A 58-year-old male is screened at a health fair and his blood pressure is recorded as 145/95 mmHg. Which category does this reading fall into?", 
+            options: ["NORMAL", "High-NORMAL", "Grade ONE HIGH", "Grade TWO HIGH"], 
+            correct: 2, 
+            explanation: `المريض ده ضغطه الانقباضي 145 (بيقع في النطاق 140-159) والانبساطي 95 (بيقع في النطاق 90-99). الأرقام دي بتصنفه فوراً في فئة ارتفاع ضغط الدم من الدرجة الأولى (Grade ONE HIGH)[cite: 309]. لازم يبدأ ياخد باله من أكله وممكن يحتاج علاج.`,
+            difficulty: "hard"
+        },
+        { 
+            question: "A hypertensive crisis patient arrives with a blood pressure reading of 170/110 mmHg. According to the chart provided, this classification is:", 
+            options: ["Grade ONE HIGH", "Grade TWO HIGH", "High-NORMAL", "Hypotension"], 
+            correct: 1, 
+            explanation: `أي قراءة ضغط انقباضي تعدي الـ 160 (Greater than 160) أو انبساطي تعدي الـ 100 (Greater than 100)، بتدخل المريض في فئة الخطر الأكبر وهي ارتفاع ضغط الدم من الدرجة التانية (HIGH Grade TWO)[cite: 310, 311, 312]. دي حالة محتاجة تدخل طبي فوري.`,
+            difficulty: "hard"
+        },
+        { 
+            question: "Hypotension is medically defined as a blood pressure consistently below:", 
+            options: ["120/80 mmHg", "100/70 mmHg", "90/60 mmHg", "80/50 mmHg"], 
+            correct: 2, 
+            explanation: `انخفاض ضغط الدم (HYPOTENSION) مش معناه إن الضغط يقل عن 120/80 وخلاص. التعريف الطبي الصريح ليه هو إن قراءة ضغط الدم تكون باستمرار أقل من 90/60 ملليمتر زئبق (B/P < 90/60mmHg)[cite: 313, 314, 315, 316].`,
+            difficulty: "easy"
+        },
+        { 
+            question: "A trauma patient arrives bleeding heavily from a severe laceration. His blood pressure drops significantly. Which of the following is listed as a primary cause for a drop in blood pressure?", 
+            options: ["Increased vascular tone", "Loss of blood", "High fluid intake", "Excessive sympathetic nervous system activity"], 
+            correct: 1, 
+            explanation: `منطقياً وبناءً على المحاضرة، انخفاض ضغط الدم (A drop in blood pressure) بيحصل لعدة أسباب رئيسية منها: فقدان الدم (Loss of blood) زي حالة النزيف اللي عندنا دي، أو فقدان التوتر في الأوعية الدموية (Loss of vascular tone)، أو مشكلة في ضخ القلب للدم (Cardiac pumping problem)[cite: 317, 318, 319, 320].`,
+            difficulty: "medium"
+        }
+    ];
+
+    let userAnswers = [];
+    let questionQueue = [];
+    let currentQueueIndex = 0;
+    let timer;
+    const timePerQuestion = 60; 
+
+    document.getElementById('quiz-title-display').innerText = quizTitle;
+
+    function startQuiz() {
+        if(mcqQuestions.length === 0) {
+            alert("No questions found! Please add questions to the array.");
+            return;
+        }
+
+        const selectedDifficulty = document.getElementById('difficulty-filter').value;
+        questionQueue = [];
+        
+        mcqQuestions.forEach((q, index) => {
+            if (selectedDifficulty === 'all' || q.difficulty === selectedDifficulty) {
+                questionQueue.push(index);
+            }
+        });
+
+        if(questionQueue.length === 0) {
+            alert("No questions available for the selected difficulty level.");
+            return;
+        }
+
+        userAnswers = new Array(mcqQuestions.length).fill(null);
+        currentQueueIndex = 0;
+        
+        document.getElementById('start-screen').classList.remove('active');
+        document.getElementById('quiz-screen').classList.add('active');
+        loadQuestion();
+    }
+
+    function loadQuestion() {
+        resetState();
+        let realIndex = questionQueue[currentQueueIndex];
+        const currentQuestion = mcqQuestions[realIndex];
+        
+        document.getElementById('question-text').innerText = "Q" + (currentQueueIndex + 1) + ". " + currentQuestion.question;
+        
+        const badge = document.getElementById('difficulty-badge');
+        badge.innerText = currentQuestion.difficulty || "unrated";
+        badge.className = "badge"; 
+        if(currentQuestion.difficulty === 'easy') badge.classList.add('badge-easy');
+        else if(currentQuestion.difficulty === 'medium') badge.classList.add('badge-medium');
+        else if(currentQuestion.difficulty === 'hard') badge.classList.add('badge-hard');
+        
+        const progressPercent = ((currentQueueIndex) / questionQueue.length) * 100;
+        document.getElementById('progress').style.width = progressPercent + "%";
+
+        document.getElementById('prev-btn').style.display = currentQueueIndex > 0 ? 'block' : 'none';
+
+        const container = document.getElementById('options-container');
+        container.innerHTML = '';
+
+        currentQuestion.options.forEach((option, index) => {
+            const button = document.createElement('button');
+            button.innerText = option;
+            button.classList.add('option-btn');
+            button.onclick = () => selectAnswer(index, button);
+            container.appendChild(button);
+        });
+
+        if (userAnswers[realIndex] !== null) {
+            document.getElementById('timer').innerText = '⏳ Saved Answer';
+            restoreAnswerState();
+        } else {
+            startTimer();
+        }
+    }
+
+    function resetState() {
+        clearInterval(timer);
+        document.getElementById('next-btn').style.display = 'none';
+        document.getElementById('explanation').style.display = 'none';
+        document.getElementById('timer').innerText = '';
+    }
+
+    function startTimer() {
+        let timeLeft = timePerQuestion;
+        document.getElementById('timer').innerText = `⏳ ${timeLeft}s`;
+        timer = setInterval(() => {
+            timeLeft--;
+            document.getElementById('timer').innerText = `⏳ ${timeLeft}s`;
+            if (timeLeft <= 0) {
+                clearInterval(timer);
+                let realIndex = questionQueue[currentQueueIndex];
+                userAnswers[realIndex] = -1; 
+                playSound('wrong');
+                restoreAnswerState();
+            }
+        }, 1000);
+    }
+
+    function selectAnswer(selectedIndex, btn) {
+        clearInterval(timer);
+        let realIndex = questionQueue[currentQueueIndex];
+        userAnswers[realIndex] = selectedIndex;
+        
+        const currentQuestion = mcqQuestions[realIndex];
+        if (selectedIndex === currentQuestion.correct) {
+            playSound('correct');
+        } else {
+            playSound('wrong');
+        }
+
+        restoreAnswerState();
+    }
+
+    function restoreAnswerState() {
+        let realIndex = questionQueue[currentQueueIndex];
+        const currentQuestion = mcqQuestions[realIndex];
+        const correctIndex = currentQuestion.correct;
+        const answeredIndex = userAnswers[realIndex];
+        const allButtons = document.querySelectorAll('.option-btn');
+
+        if (answeredIndex !== -1 && answeredIndex !== null) {
+            if (answeredIndex === correctIndex) {
+                allButtons[answeredIndex].classList.add('correct');
+            } else {
+                allButtons[answeredIndex].classList.add('wrong');
+                allButtons[correctIndex].classList.add('correct');
+            }
+        } else if (answeredIndex === -1) {
+            allButtons[correctIndex].classList.add('correct');
+        }
+
+        disableOptions();
+        showExplanation();
+        
+        const nextBtn = document.getElementById('next-btn');
+        nextBtn.style.display = 'block';
+        nextBtn.innerText = (currentQueueIndex === questionQueue.length - 1) ? "Finish Exam 🏁" : "Next Question ➡️";
+    }
+
+    function disableOptions() {
+        const allButtons = document.querySelectorAll('.option-btn');
+        allButtons.forEach(button => button.classList.add('disabled'));
+    }
+
+    function showExplanation() {
+        let realIndex = questionQueue[currentQueueIndex];
+        const currentQuestion = mcqQuestions[realIndex];
+        document.getElementById('explanation-text').innerHTML = currentQuestion.explanation;
+        document.getElementById('explanation').style.display = 'block';
+    }
+
+    function nextQuestion() {
+        if (currentQueueIndex < questionQueue.length - 1) {
+            currentQueueIndex++;
+            loadQuestion();
+        } else {
+            showResults();
+        }
+    }
+
+    function prevQuestion() {
+        if (currentQueueIndex > 0) {
+            currentQueueIndex--;
+            loadQuestion();
+        }
+    }
+
+    function showResults() {
+        document.getElementById('quiz-screen').classList.remove('active');
+        document.getElementById('result-screen').classList.add('active');
+        
+        let finalScore = 0;
+        let wrongIndices = [];
+        
+        questionQueue.forEach((realIndex) => {
+            if (userAnswers[realIndex] === mcqQuestions[realIndex].correct) {
+                finalScore++;
+            } else {
+                wrongIndices.push(realIndex);
+            }
+        });
+
+        const percentage = Math.round((finalScore / questionQueue.length) * 100);
+        document.getElementById('final-score').innerText = percentage + "%";
+        
+        let rank = "Fail (راسب)";
+        if (percentage >= 90) rank = "Excellent (ممتاز) 🌟";
+        else if (percentage >= 80) rank = "Very Good (جيد جداً) 👏";
+        else if (percentage >= 65) rank = "Good (جيد) 👍";
+        else if (percentage >= 50) rank = "Pass (مقبول) 😐";
+        
+        document.getElementById('rank-text').innerText = rank;
+
+        const selectedDifficulty = document.getElementById('difficulty-filter').options[document.getElementById('difficulty-filter').selectedIndex].text;
+        
+        const message = `Hello Dr. El-Sayed, I completed the exam: [${quizTitle}]\nMode: ${selectedDifficulty}\nScore: ${percentage}% (${finalScore}/${questionQueue.length})\nRank: ${rank}`;
+        const encodedMsg = encodeURIComponent(message);
+        
+        document.getElementById('tg-share').href = `https://t.me/ELBADAWI010?text=${encodedMsg}`;
+        document.getElementById('wa-share').href = `https://wa.me/201065615878?text=${encodedMsg}`;
+
+        const retryContainer = document.getElementById('retry-container');
+        if (wrongIndices.length > 0) {
+            retryContainer.style.display = 'block';
+            document.getElementById('retry-btn').innerText = `أعد محاولة الأسئلة الخاطئة (${wrongIndices.length}) 🔄`;
+            window.currentWrongIndices = wrongIndices;
+        } else {
+            retryContainer.style.display = 'none';
+        }
+    }
+
+    function retryMistakes() {
+        questionQueue = window.currentWrongIndices;
+        currentQueueIndex = 0;
+        
+        questionQueue.forEach(idx => userAnswers[idx] = null);
+        
+        document.getElementById('result-screen').classList.remove('active');
+        document.getElementById('quiz-screen').classList.add('active');
+        loadQuestion();
+    }
+
+    function playSound(type) {
+        const id = type === 'correct' ? 'sound-correct' : 'sound-wrong';
+        document.getElementById(id).play().catch(e => {});
+    }
+</script>
+</body>
+</html>
